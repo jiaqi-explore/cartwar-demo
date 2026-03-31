@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CartWar — AI-assisted Product Demo
 
-## Getting Started
+## Overview
 
-First, run the development server:
+CartWar is a mobile-first shopping education demo designed to help families and children understand budgeting, spending, and financial decision-making.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This demo was built using an AI-assisted workflow (Cursor), where design intent directly guided code generation.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Concept
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Design → AI Agents → Code → UI → Iteration
 
-## Learn More
+Instead of traditional development, this project explores how designers can:
 
-To learn more about Next.js, take a look at the following resources:
+* Direct AI agents to generate product features
+* Control system structure and UI behavior
+* Iterate rapidly through real, working interfaces
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Key Highlights
 
-## Deploy on Vercel
+* AI-assisted product development workflow (Cursor)
+* Real product logic (budget → selection → execution → reflection)
+* State-driven UI using Zustand
+* Structured system thinking across flows and components
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+
+* Next.js (App Router)
+* TypeScript
+* Tailwind CSS
+* Zustand (state management)
+
+---
+
+## My Role
+
+Product / UX Designer
+
+* Defined product concept and user flow
+* Designed UI system and interaction patterns
+* Directed AI agents to generate code
+* Iterated on real product behavior through testing
+
+---
+
+## Reflection
+
+This project helped me:
+
+* Understand how state management reflects product logic
+* Bridge design thinking with system architecture
+* Explore a new workflow: designing *through* AI, not just for developers
+
+---
+
+## Future Improvements
+
+* Improve onboarding clarity
+* Refine shopping flow feedback
+* Enhance animation and micro-interactions
+* Deploy as a live demo
