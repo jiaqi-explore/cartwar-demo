@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useTaskStore } from "@/stores/taskStore";
 import { ScreenShell } from "@/components/layout/ScreenShell";
 
@@ -20,7 +20,7 @@ type FlyingCoin = {
   delayMs: number;
 };
 
-export default function TaskMainPage() {
+function TaskMainContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const animateCoinItemId = searchParams.get("animateCoin");
@@ -398,5 +398,13 @@ export default function TaskMainPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function TaskMainPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <TaskMainContent />
+    </Suspense>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
+import { Suspense, useMemo, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useTaskStore } from "@/stores/taskStore";
 import { getItemById } from "@/lib/catalog";
@@ -11,7 +11,7 @@ function randomBetween(min: number, max: number): number {
   return min + Math.random() * (max - min);
 }
 
-export default function ScanPage() {
+function ScanContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const itemId = searchParams.get("itemId") ?? "";
@@ -114,5 +114,13 @@ export default function ScanPage() {
         <p className="text-body text-body-secondary text-center">Hold to Scan</p>
       </div>
     </ScreenShell>
+  );
+}
+
+export default function ScanPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ScanContent />
+    </Suspense>
   );
 }

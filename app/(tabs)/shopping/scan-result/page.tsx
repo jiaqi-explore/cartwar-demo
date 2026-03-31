@@ -1,13 +1,13 @@
 "use client";
 
+import { Suspense, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useMemo } from "react";
 import Image from "next/image";
 import { useTaskStore } from "@/stores/taskStore";
 import { getItemById, getEstPrice } from "@/lib/catalog";
 import { ScreenShell } from "@/components/layout/ScreenShell";
 
-export default function ScanResultPage() {
+function ScanResultContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const itemId = searchParams.get("itemId") ?? "";
@@ -197,5 +197,13 @@ export default function ScanResultPage() {
         </div>
       </div>
     </ScreenShell>
+  );
+}
+
+export default function ScanResultPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ScanResultContent />
+    </Suspense>
   );
 }

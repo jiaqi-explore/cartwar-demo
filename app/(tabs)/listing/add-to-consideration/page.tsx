@@ -1,12 +1,13 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { getItemById, getEstPrice } from "@/lib/catalog";
 import { useTaskStore } from "@/stores/taskStore";
 import { SkeletonScreen } from "@/components/skeletons/SkeletonScreen";
 
-export default function AddToConsiderationPage() {
+function AddToConsiderationContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const itemId = searchParams.get("itemId") ?? "";
@@ -90,5 +91,13 @@ export default function AddToConsiderationPage() {
         </button>
       </div>
     </SkeletonScreen>
+  );
+}
+
+export default function AddToConsiderationPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AddToConsiderationContent />
+    </Suspense>
   );
 }

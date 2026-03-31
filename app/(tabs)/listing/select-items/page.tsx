@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { Suspense, useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -45,7 +45,7 @@ const CATEGORY_KEYS: CategoryKey[] = [
   "treats",
 ];
 
-export default function SelectItemsPage() {
+function SelectItemsContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category") ?? null;
   const categoryKey = useMemo((): CategoryKey | null => {
@@ -328,5 +328,13 @@ export default function SelectItemsPage() {
         onClose={() => setShoppingListOpen(false)}
       />
     </ScreenShell>
+  );
+}
+
+export default function SelectItemsPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <SelectItemsContent />
+    </Suspense>
   );
 }
